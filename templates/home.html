@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Veículos</title>
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .button-container {
+            margin-bottom: 20px;
+        }
+
+        .button-container button {
+            background-color: #004aad;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .button-container button:hover {
+            background-color: #003580;
+        }
+
+        table {
+            width: 100%;
+            max-width: 800px;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #004aad;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0ebff;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <button onclick="window.location.href='/index'">Cadastrar Produto</button>
+        <button onclick="window.location.href='/simulacao_venda'">Simulação de Venda</button>
+    </div>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Placa</th>
+            <th>Modelo</th>
+            <th>Cor</th>
+            <th>Ano</th>
+            <th>Valor à Vista</th>
+            <th>Vendedor</th>
+        </tr>
+        {% for veiculo in data %}
+        <tr>
+            <td>{{ veiculo[0] }}</td>
+            <td>{{ veiculo[1] }}</td>
+            <td>{{ veiculo[2] }}</td>
+            <td>{{ veiculo[3] }}</td>
+            <td>{{ veiculo[4] }}</td>
+            <td>R$ {{ veiculo[5] }}</td>
+            <td>{{ veiculo[6] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
