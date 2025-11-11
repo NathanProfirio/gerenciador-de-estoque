@@ -8,8 +8,7 @@ placa VARCHAR(10) NOT null UNIQUE,
 modelo VARCHAR(50) NOT null,
 cor VARCHAR(30),
 ano INT not null,
-valor_avista DECIMAL (10, 2),
-vendedor varchar(40)));''')
+valor_avista DECIMAL (10, 2);''')
 cursor.execute('''INSERT INTO veiculos (modelo) VALUES ('uno'),('argos'),('onix');''')
 
 conn.commit()

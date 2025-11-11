@@ -3,95 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabela de Veículos</title>
+    <link rel="shortcut icon" href="{{ url_for('static', filename='imagens/mcqueen.png') }}" alt="Foto de um carro" type="image/x-icon">
+    <title>Loja de Veículos</title>
     <style>
         body {
-            height: 100vh;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background-color: #f5f5f5;
             font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
         }
 
-        .button-container {
-            margin-bottom: 20px;
-        }
-
-        .button-container button {
-            background-color: #004aad;
+        header {
+            
+            background-color: #000000;
             color: white;
-            border: none;
-            padding: 12px 20px;
-            margin: 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: 0.3s;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
         }
 
-        .button-container button:hover {
-            background-color: #003580;
+        header h1 {
+            padding-left:0%;
+            text-align: left;
+            color: #ffffff;
+            font-size: 32px;
+        }
+
+        header a {
+            background-color: rgb(233, 0, 0);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            background-color: #fff6f6;
+            color: #000000;
+            
+        }
+
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 50px;
+            padding-top: 50px;
+            text-align: center;
+            color: #000000;
         }
 
         table {
             width: 100%;
-            max-width: 800px;
             border-collapse: collapse;
             background-color: white;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
             border-radius: 10px;
             overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         }
 
-        th, td {
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background-color: #004aad;
+        table thead {
+            background-color: #ff0000;
             color: white;
         }
 
-        tr:nth-child(even) {
-            background-color: #f2f2f2;
+        table th, table td {
+            padding: 10px;
+            text-align: left;
         }
 
-        tr:hover {
-            background-color: #e0ebff;
+        table tr:nth-child(even) {
+            background-color: #f7fafc;
         }
-    </style>
+
+        .btn-simular {
+            background-color: #ff0000;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .btn-simular:hover {
+            background-color: #000000;
+        }
+        #carro {
+            display: inline;
+            height: 80px;
+        }
+        
+
+        
+        </style>
 </head>
 <body>
-    <div class="button-container">
-        <button onclick="window.location.href='/index'">Cadastrar Produto</button>
-        <button onclick="window.location.href='/simulacao_venda'">Simulação de Venda</button>
-    </div>
+    <header>
+        
+        
+        <h1>Loja de Veículos</h1>
+        {% if view_only %}
+        <a href="{{ url_for('create') }}">Cadastrar Veículo</a>
+        {% else %}
+        <a href="{{ url_for('view') }}">Ver Veículos</a>
+        {% endif %}
+    </header>
+    
+    <main>
+        <h2>Veículos Disponiveis</h2>
+        {% if data %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Modelo</th>
+                    <th>Placa</th>
+                    <th>Cor</th>
+                            <th>Ano</th>
+                            <th>Valor à Vista</th>
+                            <th>Simular Venda</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for v in data %}
+                        <tr>
+                            <td>{{ v[0] }}</td>
+                            <td>{{ v[2] }}</td>
+                            <td>{{ v[1] }}</td>
+                            <td>{{ v[3] }}</td>
+                            <td>{{ v[4] }}</td>
+                            <td>R$ {{ v[5] }}</td>
+                            <td>
+                                <a class="btn-simular" href="{{ url_for('simular', id=v[0]) }}">Simular</a>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="text-align:center;">Nenhum veículo cadastrado ainda.</p>
+                {% endif %}
 
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Placa</th>
-            <th>Modelo</th>
-            <th>Cor</th>
-            <th>Ano</th>
-            <th>Valor à Vista</th>
-            <th>Vendedor</th>
-        </tr>
-        {% for veiculo in data %}
-        <tr>
-            <td>{{ veiculo[0] }}</td>
-            <td>{{ veiculo[1] }}</td>
-            <td>{{ veiculo[2] }}</td>
-            <td>{{ veiculo[3] }}</td>
-            <td>{{ veiculo[4] }}</td>
-            <td>R$ {{ veiculo[5] }}</td>
-            <td>{{ veiculo[6] }}</td>
-        </tr>
-        {% endfor %}
-    </table>
-</body>
+
+
+            </main>
+        </body>
 </html>

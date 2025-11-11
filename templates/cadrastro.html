@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Veículo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+        }
+
+        /* HEADER FIXO */
+        header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        header a {
+            background-color: rgb(233, 0, 0);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        header a:hover {
+            background-color: #fff6f6;
+            color: #000000;
+            
+        }
+
+        /* CONTAINER CENTRAL */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 80px); /* 100% da tela menos a altura do header */
+            padding-top: 80px; /* espaço para o header fixo */
+            box-sizing: border-box;
+        }
+
+        /* FORMULÁRIO */
+        .formulario {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 35px;
+            text-align: center;
+            color: #000000;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-left: 99px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 60%;
+            padding: 8px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            display: block;
+            margin: 0 auto;
+        }
+
+        button {
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            margin-left: 60px;
+            margin-top: 30px;
+            cursor: pointer;
+            width: 80%;
+            font-size: 18px;
+
+        
+        }
+
+        button:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Loja de Veículos</h1>
+        {% if view_only %}
+        <a href="{{ url_for('create') }}">Cadastrar Veículo</a>
+        {% else %}
+            <div>
+                <a href="{{ url_for('editar') }}">Editar Veiculos</a>
+                <a href="{{ url_for('view') }}">Ver Veículos</a>
+        {% endif %}
+            </div>
+        </header>
+
+    <div class="container">
+        <div class="formulario">
+            <h2>Cadastrar Novo Veículo</h2>
+            <form method="POST" action="{{ url_for('create') }}">
+                <label for="modelo">Modelo:</label>
+                <input type="text" name="modelo" id="modelo" required>
+                
+                <label for="placa">Placa:</label>
+                <input type="text" name="placa" id="placa" required>
+
+
+                <label for="cor">Cor:</label>
+                <input type="text" name="cor" id="cor" required>
+
+                <label for="ano">Ano:</label>
+                <input type="number" name="ano" id="ano" required>
+
+                <label for="valor_avista">Valor à Vista:</label>
+                <input type="number" name="valor_avista" id="valor_avista" required step="0.01">
+
+                <button type="submit">Cadastrar Veículo</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulação de Venda</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #000000;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+        background-color: rgb(233, 0, 0);
+        color: #ffffff;
+        padding: 8px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    header a:hover {
+        background-color: #fff6f6;
+        color: #000000;
+        
+    }
+
+main {
+    max-width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+h2 {
+    font-size: 35   px;
+    text-align: center;
+    color: #000000;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e0;
+}
+
+button {
+    font-size: 25px;
+    background-color: #ff0000;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #000000;
+    color: white;
+}
+
+.resultado {
+    margin-top: 20px;
+    background: #ebf8ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.finaliza {
+    margin-top: 20px;
+    background: #ebf8ff;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Simulação de Venda</h1>
+        <a href="{{ url_for('view') }}">Voltar</a>
+    </header>
+
+    <main>
+        <h2>{{ veiculo[1] }} - R$ {{ veiculo[2] }}</h2>
+        <form method="POST">
+            <input type="hidden" name="valor" value="{{ veiculo[2] }}">
+
+            <label for="entrada">Entrada</label>
+            <input type="number" step="0.01" name="entrada" id="entrada" required>
+
+            <label for="pagamento">Forma De Pagamento:</label>
+            <select name="pagamento" id="pagamento">
+                <option value="cartao">Cartão De Credito</option>
+                <option value="financiamento">Financiamento</option>
+            </select>
+            <label for="parcelas">Número de Parcelas:</label>
+            <input type="number" name="parcelas" id="parcelas" required>
+
+
+            <button type="submit">Calcular Simulação</button>
+        </form>
+
+        {% if resultado %}
+        <div class="resultado">
+            <p><strong>Parcelas:</strong> {{ resultado.parcelas }}</p>
+            <p><strong>Valor de cada parcela:</strong> R$ {{ resultado.parcela }}</p>
+            <p><strong>Total pago:</strong> R$ {{ resultado.total }}</p>
+            
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

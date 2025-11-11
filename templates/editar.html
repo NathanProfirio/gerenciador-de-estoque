@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Veículos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #000000;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        
+        }
+
+        header h1 {
+            font-size: 24px;
+        }
+
+        header a {
+            background-color: rgb(233, 0, 0);
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header a:hover {
+            background-color: #fff6f6;
+            color: #000000;
+        }
+
+        main {
+            padding: 30px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            padding-top: 80px;
+            font-size: 40px;
+            text-align: center;
+            color: #000000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        table thead {
+            background-color: #ff0000;
+            color: white;
+        }
+
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        .btn-simular {
+            background-color: #ff0000;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 6px;
+            border: #000000;
+            text-decoration: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .btn-simular:hover {
+            background-color: #000000;
+            color: white;
+        }
+        .icon-grande {
+            width: 22px;
+            height: 22px;
+        }
+
+        /* FORMULÁRIO DE EDIÇÃO */
+        #form-editar {
+            display: none;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-top: 25px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        form input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+        }
+
+        form button {
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        form button:hover {
+            background-color: #000000;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Loja de Veículos</h1>
+        <img src="" alt="">
+        <a href="{{ url_for('create') }}">Cadastrar Veículo</a>
+    </header>
+
+    <main>
+        <h2>Selecione O Veículo Para Editar</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Modelo</th>
+                    <th>Cor</th>
+                    <th>Ano</th>
+                    <th>Valor à Vista</th>
+                    <th>Selecionar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in data %}
+                <tr>
+                    <td>{{ v[0] }}</td>
+                    <td>{{ v[1] }}</td>
+                    <td>{{ v[2] }}</td>
+                    <td>{{ v[3] }}</td>
+                    <td>{{ v[4] }}</td>
+                    <td>R$ {{ v[5] }}</td>
+                    <td>
+                        <button class="btn-simular"
+                            data-id="{{ v[0] }}"
+                            data-placa="{{ v[1] }}"
+                            data-modelo="{{ v[2] }}"
+                            data-cor="{{ v[3] }}"
+                            data-ano="{{ v[4] }}"
+                            data-valor="{{ v[5] }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+  <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+  <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+</svg>Editar
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Formulário de edição oculto -->
+        <form id="form-editar" method="POST" action="{{ url_for('update') }}">
+            <h3>Editar Veículo</h3>
+            <input type="hidden" id="edit-id" name="id">
+
+            <label for="edit-placa">Placa:</label>
+            <input type="text" id="edit-placa" name="placa" required>
+
+            <label for="edit-modelo">Modelo:</label>
+            <input type="text" id="edit-modelo" name="modelo" required>
+
+            <label for="edit-cor">Cor:</label>
+            <input type="text" id="edit-cor" name="cor" required>
+
+            <label for="edit-ano">Ano:</label>
+            <input type="number" id="edit-ano" name="ano" required>
+
+            <label for="edit-valor">Valor à Vista:</label>
+            <input type="number" id="edit-valor" name="valor" required>
+
+            <div style="display: flex; justify-content: space-between; gap: 10px;">
+    <button type="submit">Salvar Alterações</button>
+
+        </form>
+        <!-- Formulário de edição -->
+<form id="form-editar" method="POST" action="{{ url_for('update') }}">
+    <h3>Editar Veículo</h3>
+    <input type="hidden" id="edit-id" name="id">
+
+    <label for="edit-placa">Placa:</label>
+    <input type="text" id="edit-placa" name="placa" required>
+
+    <label for="edit-modelo">Modelo:</label>
+    <input type="text" id="edit-modelo" name="modelo" required>
+
+    <label for="edit-cor">Cor:</label>
+    <input type="text" id="edit-cor" name="cor" required>
+
+    <label for="edit-ano">Ano:</label>
+    <input type="number" id="edit-ano" name="ano" required>
+
+    <label for="edit-valor">Valor à Vista:</label>
+    <input type="number" id="edit-valor" name="valor" required>
+
+    <button type="submit">Salvar Alterações</button>
+</form>
+
+<!-- Formulário separado para exclusão -->
+<form id="form-excluir" method="POST" action="{{ url_for('delete') }}" 
+      onsubmit="return confirm('Tem certeza que deseja excluir este veículo?');"
+      style="margin-top: 10 px;">
+    <input type="hidden" name="id" id="delete-id">
+    
+    <button type="submit" ><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3 icon-grande   " viewBox="0 0 16 16">
+  <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+</svg> Excluir Veículo</button>
+    
+</form>
+
+    </main>
+
+    <script>
+        const botoesEditar = document.querySelectorAll(".btn-simular");
+        const formEditar = document.getElementById("form-editar");
+
+        botoesEditar.forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.getElementById("edit-id").value = btn.dataset.id;
+                document.getElementById("edit-placa").value = btn.dataset.placa;
+                document.getElementById("edit-modelo").value = btn.dataset.modelo;
+                document.getElementById("edit-cor").value = btn.dataset.cor;
+                document.getElementById("edit-ano").value = btn.dataset.ano;
+                document.getElementById("edit-valor").value = btn.dataset.valor;
+                document.getElementById("delete-id").value = btn.dataset.id;
+
+    formEditar.style.display = "block";
+    formEditar.scrollIntoView({ behavior: "smooth" });
+});
+
+        });
+    </script>
+
+
+</body>
+</html>
