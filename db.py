@@ -1,6 +1,6 @@
 import psycopg2
 
-conn = psycopg2.connect(database="loja_veiculos", host="localhost", user="postgres", password="1523", port="5432")
+conn = psycopg2.connect(database="loja_veiculos", host="localhost", user="postgres", password="sua_senha", port="5432")
 cursor = conn.cursor()
 
 cursor.execute('''CREATE TABLE VEICULOS (id SERIAL PRIMARY KEY,

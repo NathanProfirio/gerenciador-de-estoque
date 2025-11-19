@@ -125,6 +125,20 @@
     <div class="container">
         <div class="formulario">
             <h2>Cadastrar Novo Veículo</h2>
+            {% if erro %}
+                <div style="
+                    background-color: #ffcccc;
+                    color: #a10000;
+                    padding: 12px;
+                    border-radius: 6px;
+                    text-align: center;
+                    margin-bottom: 15px;
+                    font-weight: bold;
+                    border: 1px solid #ff7a7a;">
+                {{ erro }}
+                </div>
+{% endif %}
+
             <form method="POST" action="{{ url_for('create') }}">
                 <label for="modelo">Modelo:</label>
                 <input type="text" name="modelo" id="modelo" required>
@@ -140,12 +154,30 @@
                 <input type="number" name="ano" id="ano" required>
 
                 <label for="valor_avista">Valor à Vista:</label>
-                <input type="number" name="valor_avista" id="valor_avista" required step="0.01">
+                <input type="text" name="valor_avista" id="valor_avista" required step="0.01">
 
                 <button type="submit">Cadastrar Veículo</button>
             </form>
         </div>
     </div>
+<script>
+    const input = document.getElementById("valor_avista");
+
+    input.addEventListener("input", function () {
+        let value = input.value.replace(/\D/g, ""); // remove tudo que não for número
+        
+        // evita erros caso digite menos que 2 dígitos
+        value = (value / 100).toFixed(2) + "";
+        
+        // troca ponto por vírgula
+        value = value.replace(".", ",");
+
+        // adiciona pontuação de milhar
+        value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+        input.value = value;
+    });
+</script>
 
 </body>
 </html>

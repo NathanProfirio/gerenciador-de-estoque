@@ -131,9 +131,9 @@
                     <th>Modelo</th>
                     <th>Placa</th>
                     <th>Cor</th>
-                            <th>Ano</th>
-                            <th>Valor à Vista</th>
-                            <th>Simular Venda</th>
+                    <th>Ano</th>
+                    <th>Valor à Vista</th>
+                    <th>Simular Venda</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -144,7 +144,7 @@
                             <td>{{ v[1] }}</td>
                             <td>{{ v[3] }}</td>
                             <td>{{ v[4] }}</td>
-                            <td>R$ {{ v[5] }}</td>
+                            <td class="preco">R$ {{ v[5] }}</td>
                             <td>
                                 <a class="btn-simular" href="{{ url_for('simular', id=v[0]) }}">Simular</a>
                             </tr>
@@ -158,5 +158,28 @@
 
 
             </main>
+            <script>
+
+                
+document.addEventListener("DOMContentLoaded", () => {
+    // Seleciona todos os elementos com classe "preco"
+    const precos = document.querySelectorAll(".preco");
+
+    precos.forEach(el => {
+        // Extrai o valor numérico (remove tudo que não é número ou ponto/vírgula)
+        let valor = el.textContent.replace(/[^\d,.-]/g, '').replace(',', '.');
+
+        let numero = parseFloat(valor);
+        if (!isNaN(numero)) {
+            // Formata para o padrão brasileiro (R$ 1.234,56)
+            el.textContent = numero.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+    });
+});
+</script>
+
         </body>
 </html>

@@ -152,6 +152,19 @@
 
     <main>
         <h2>Selecione O Veículo Para Editar</h2>
+        {% if error %}
+<div style="background-color: #ffdddd; 
+color: #900; 
+padding: 15px; 
+border-left: 5px 
+solid red; 
+font-size: 18px; 
+border-radius: 6px; 
+margin-bottom: 20px;">
+    {{ error }}
+</div>
+{% endif %}
+
 
         <table>
             <thead>
@@ -220,6 +233,7 @@
         <!-- Formulário de edição -->
 <form id="form-editar" method="POST" action="{{ url_for('update') }}">
     <h3>Editar Veículo</h3>
+    
     <input type="hidden" id="edit-id" name="id">
 
     <label for="edit-placa">Placa:</label>

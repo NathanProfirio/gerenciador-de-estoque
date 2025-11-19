@@ -8,11 +8,19 @@ def db_conn():
         database="loja_veiculos",
         host="localhost",
         user="postgres",
-        password="1523",
+        password="sua_senha",
         port="5432"
     )
     return conn
 
+def get_all():
+    conn = db_conn()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM veiculos ORDER BY id ASC")
+    data = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return data
 
 @app.route('/')
 def view():
@@ -35,6 +43,21 @@ def create():
         cor = request.form['cor']
         ano = request.form['ano']
         valor_avista = request.form['valor_avista']
+        valor_avista = valor_avista.replace('.', '').replace(',', '.')
+        valor_avista = float(valor_avista)
+        print(valor_avista)
+
+        cursor.execute("SELECT id FROM veiculos WHERE placa = %s", (placa,))
+        existe = cursor.fetchone()
+
+        if existe:
+            cursor.close()
+            conn.close()
+            return render_template(
+                'cadrastro.html',
+                erro="Esta placa já está cadastrada! Tente outra.",
+                view_only=False
+            )
 
         cursor.execute(
             '''INSERT INTO veiculos (placa, modelo, cor, ano, valor_avista)
@@ -59,7 +82,7 @@ def editar():
     conn.close()
     return render_template('editar.html', data=data, view_only=True)
 
-@app.route('/update', methods=['post'])
+@app.route('/update', methods=['POST'])
 def update():
     conn = db_conn()
     cursor = conn.cursor()
@@ -69,12 +92,29 @@ def update():
     modelo = request.form['modelo']
     cor = request.form['cor']
     ano = request.form['ano']
+    
     valor = request.form['valor']
+    valor = valor.replace('.', '').replace(',', '.')
+    valor = float(valor)
+
+    cursor.execute("SELECT id FROM veiculos WHERE placa = %s AND id != %s", (placa, id))
+    existe = cursor.fetchone()
+
+    if existe:
+        cursor.close()
+        conn.close()
+        return render_template(
+            'editar.html',
+            data=get_all(),
+            erro="Esta placa já está cadastrada! Tente outra."
+        )
+
     cursor.execute("""
         UPDATE veiculos 
         SET placa = %s, modelo = %s, cor = %s, ano = %s, valor_avista = %s
         WHERE id = %s
     """, (placa, modelo, cor, ano, valor, id))
+
     conn.commit()
     cursor.close()
     conn.close()
